@@ -1,0 +1,56 @@
+{
+  "base_size": [
+    2560,
+    1351
+  ],
+  "profiles": {
+    "2560x1351": {
+      "label": "2560×1351（当前基准）",
+      "width": 2560,
+      "height": 1351,
+      "x_scale": 1.0,
+      "x_offset": 0.0,
+      "y_scale": 1.0,
+      "y_offset": 0.0,
+      "icon_scale": 1.0,
+      "template_dir": "templates",
+      "calibrated": true
+    },
+    "1920x1080": {
+      "label": "1920×1080（16:9）",
+      "width": 1920,
+      "height": 1080,
+      "x_scale": 0.7620540019286403,
+      "x_offset": -15.772420443587265,
+      "y_scale": 0.7976782752902156,
+      "y_offset": 1.5008291873963344,
+      "icon_scale": 0.7994078460399704,
+      "template_dir": "templates/resolutions/1920x1080",
+      "calibrated": true
+    },
+    "1920x1013": {
+      "label": "1920×1013（同比例）",
+      "width": 1920,
+      "height": 1013,
+      "x_scale": 0.7495178399228544,
+      "x_offset": 0.6108968177435088,
+      "y_scale": 0.7468214483139857,
+      "y_offset": 0.2332780541735815,
+      "icon_scale": 0.7498149518874907,
+      "template_dir": "templates/resolutions/1920x1013",
+      "calibrated": true
+    },
+    "1600x900": {
+      "label": "1600×900（16:9）",
+      "width": 1600,
+      "height": 900,
+      "x_scale": 0.6337994214079075,
+      "x_offset": -11.27386692381873,
+      "y_scale": 0.6655610834715312,
+      "y_offset": 0.26229961304591143,
+      "icon_scale": 0.6661732050333087,
+      "template_dir": "templates/resolutions/1600x900",
+      "calibrated": true
+    }
+  }
+}

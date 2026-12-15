@@ -1,0 +1,70 @@
+{
+  "paths": {
+    "root": "D:\\Mecharashi",
+    "client_exe": "D:\\Mecharashi\\client\\Mecharashi.exe",
+    "launcher_exe": "D:\\Mecharashi\\Launcher\\PDLauncher.exe",
+    "launcher_shortcut": "D:\\Mecharashi\\钢岚.lnk"
+  },
+  "window": {
+    "game": {
+      "class_name": "UnityWndClass",
+      "title_contains": "钢岚"
+    },
+    "launcher": {
+      "title_contains": "紫龙游戏启动器"
+    }
+  },
+  "launch": {
+    "mode": "direct",
+    "fallback_direct": true,
+    "wait_for_launcher_seconds": 45,
+    "wait_for_game_seconds": 100
+  },
+  "automation": {
+    "max_seconds": 300,
+    "poll_interval": 0.8,
+    "click_cooldown_seconds": 1.8,
+    "recognition_scale": 0.5,
+    "heartbeat_seconds": 5.0,
+    "capture": {
+      "game": "auto",
+      "launcher": "screen"
+    },
+    "actions": [
+      "announcement_close",
+      "title_enter"
+    ],
+    "home_markers": [
+      "home_factory",
+      "home_battle_center"
+    ],
+    "launcher_button": "launcher_start"
+  },
+  "elements": {
+    "launcher_start": {
+      "template": "launcher_start.png",
+      "threshold": 0.82,
+      "description": "启动器上的“开始游戏”按钮"
+    },
+    "announcement_close": {
+      "template": "announcement_close.png",
+      "threshold": 0.82,
+      "description": "标题界面的公告弹窗关闭按钮"
+    },
+    "title_enter": {
+      "template": "title_enter.png",
+      "threshold": 0.80,
+      "description": "标题界面的“进入游戏”"
+    },
+    "home_factory": {
+      "template": "home_factory.png",
+      "threshold": 0.80,
+      "description": "主界面左上角“超级工厂”"
+    },
+    "home_battle_center": {
+      "template": "home_battle_center.png",
+      "threshold": 0.80,
+      "description": "主界面右下角“作战中心”"
+    }
+  }
+}

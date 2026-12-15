@@ -1,0 +1,24 @@
+# Local runtime/build outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.tmp
+
+# Local user state
+gui_state.json
+task_queue.json
+
+# Local logs and diagnosis screenshots. Keep the single evidence log linked
+# from README.md; everything else under artifacts/ is machine-local.
+artifacts/*
+!artifacts/runs/
+artifacts/runs/*
+!artifacts/runs/20261214-205402-647/
+artifacts/runs/20261214-205402-647/*
+!artifacts/runs/20261214-205402-647/run.log
+
+# Standalone portable runtime and generated third-party bundle
+runtime/
+licenses/
