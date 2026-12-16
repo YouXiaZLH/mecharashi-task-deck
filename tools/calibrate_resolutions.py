@@ -49,7 +49,7 @@ from mecharashi.win32 import (
 
 OUTPUT_DIR = PROJECT_ROOT / "docs" / "resolutions"
 TEMPLATE_ROOT = PROJECT_ROOT / "templates"
-ANCHOR_NAMES = ("home_factory", "home_battle_center")
+ANCHOR_NAMES = ("home_settings", "home_battle_center")
 
 # 16:9 pages use a slightly different UI scale from the 1.895 base layout.
 # 1920x1080 holds the actual 16:9 training set; 1600x900 is derived from it.

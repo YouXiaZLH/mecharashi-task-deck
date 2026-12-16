@@ -115,7 +115,9 @@ class TacticalSimAutomation:
         boss = self.boss_templates_dir
         tactic = self.tactical_templates_dir
         self._templates = {
-            "home_factory": self._load(base, "home_factory.png", "home_factory"),
+            "home_settings": self._load(
+                base, "home_settings.png", "home_settings"
+            ),
             "home_battle_center": self._load(
                 base, "home_battle_center.png", "home_battle_center"
             ),
@@ -244,9 +246,7 @@ class TacticalSimAutomation:
     # -- page detection ----------------------------------------------------
 
     def _is_home(self, image: Image.Image) -> bool:
-        _, factory = self._match(image, "home_factory", threshold=0.80)
-        _, center = self._match(image, "home_battle_center", threshold=0.80)
-        return factory and center
+        return self._match(image, "home_settings", threshold=0.86)[1]
 
     def _wait_for_home(self, timeout: float = 20.0) -> Image.Image:
         return self._wait_for("主界面", self._is_home, timeout=timeout)

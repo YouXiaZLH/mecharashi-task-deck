@@ -25,7 +25,10 @@ class GuiStateTests(unittest.TestCase):
     def test_defaults(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             state = GuiState(Path(directory) / "gui_state.json")
-        self.assertEqual([task.label for task in TASK_LIST], ["开始游戏", "首领剿灭", "战术模拟", "前线试炼", "记忆风暴"])
+        self.assertEqual(
+            [task.label for task in TASK_LIST],
+            ["开始游戏", "首领剿灭", "战术模拟", "前线试炼", "记忆风暴", "背包制作"],
+        )
         self.assertTrue(state.enabled["start_game"])
         self.assertFalse(state.enabled["boss_raid"])
         self.assertEqual(state.stages["boss_raid"], "十字路往事")
@@ -71,6 +74,11 @@ class GuiStateTests(unittest.TestCase):
             [MEMORY_MODES[key]["label"] for key in MEMORY_MODE_ORDER],
             ["联军特训", "猎者考验", "遗产之境", "风暴阴影"],
         )
+        self.assertEqual(state.backpack["category"], "basic")
+        self.assertEqual(state.backpack["target"], "basic_random_a")
+        self.assertEqual(state.backpack["count"], 1)
+        self.assertTrue(state.backpack["craft"])
+        self.assertTrue(TASKS["backpack"].implemented)
 
     def test_stage_save_roundtrip_and_preset(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -247,6 +255,34 @@ class GuiStateTests(unittest.TestCase):
                 "count": 4,
                 "use_stamina_potions": True,
                 "mode": "hunter",
+            },
+        )
+
+    def test_backpack_queue_includes_craft_config(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            state = GuiState(Path(directory) / "gui_state.json")
+            state.set_enabled("backpack", True)
+            state.backpack.update(
+                {
+                    "category": "basic",
+                    "target": "basic_random_a",
+                    "count": 3,
+                    "craft": True,
+                }
+            )
+            payload = state.queue_payload()
+        backpack = next(
+            item for item in payload["tasks"] if item["id"] == "backpack"
+        )
+        self.assertTrue(backpack["implemented"])
+        self.assertEqual(backpack["stage"], "基础背包制作 / 随机A级背包")
+        self.assertEqual(
+            backpack["config"],
+            {
+                "category": "basic",
+                "target": "basic_random_a",
+                "count": 3,
+                "craft": True,
             },
         )
 

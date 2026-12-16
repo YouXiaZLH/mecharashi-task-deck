@@ -7,6 +7,7 @@ The runner executes implemented tasks in queue order:
 * ``tactical_sim`` -> the auto-calculation-only Tactical Simulation flow
 * ``frontline_trial`` -> the sweep-only Frontline Trial flow
 * ``memory_storm`` -> the sweep-only Memory Storm flow
+* ``backpack`` -> select a backpack, open its detail, or craft random-A
 
 It is intentionally a plain CLI process so the GUI can stream its output and
 can terminate it with the Stop button.
@@ -27,6 +28,11 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from mecharashi.boss_raid import BossRaidAutomation, BossRaidConfig
+from mecharashi.backpack_craft import (
+    BackpackCraftAutomation,
+    BackpackCraftConfig,
+)
+from mecharashi.backpack_data import backpack_item
 from mecharashi.config import load_config
 from mecharashi.console import configure_console_encoding
 from mecharashi.frontline_trial import (
@@ -308,6 +314,52 @@ def run_memory(
     return 0
 
 
+def run_backpack(
+    entry: dict[str, Any],
+    *,
+    config_path: Path,
+    debug_dir: Path,
+) -> int:
+    cfg = entry.get("config")
+    if not isinstance(cfg, dict):
+        raise ValueError("背包制作缺少 config 配置")
+    category = str(cfg.get("category", "basic"))
+    target = str(cfg.get("target", "basic_random_a"))
+    try:
+        category_info, item_info, _index = backpack_item(category, target)
+    except KeyError as exc:
+        raise ValueError(str(exc)) from exc
+
+    config = load_config(config_path)
+    template_root = active_profile().template_root()
+    paths = config.section("paths")
+    windows = config.section("window")
+    game_window = windows.get("game", {})
+    backpack = BackpackCraftAutomation(
+        game_exe=config.resolve_path(paths["client_exe"]),
+        window_cfg=game_window,
+        templates_dir=template_root,
+        boss_templates_dir=template_root / "boss_raid",
+        backpack_templates_dir=template_root / "backpack_craft",
+        debug_dir=debug_dir,
+    )
+    backpack_config = BackpackCraftConfig(
+        category=category,
+        target=target,
+        count=int(cfg.get("count", 1)),
+        craft=bool(cfg.get("craft", target == "basic_random_a")),
+    )
+    LOGGER.info(
+        "任务：背包制作 / 分类=%s / 目标=%s / 次数=%s / 实际制作=%s",
+        category_info["label"],
+        item_info["list_name"],
+        backpack_config.count,
+        "是" if backpack_config.craft and target == "basic_random_a" else "否（仅详情校验）",
+    )
+    backpack.run(backpack_config)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     _configure_logging()
     parser = argparse.ArgumentParser(description="钢岚任务队列执行器")
@@ -370,6 +422,7 @@ def main(argv: list[str] | None = None) -> int:
     tactical_debug_dir = PROJECT_ROOT / "artifacts" / "tactical" / timestamp
     frontline_debug_dir = PROJECT_ROOT / "artifacts" / "frontline" / timestamp
     memory_debug_dir = PROJECT_ROOT / "artifacts" / "memory" / timestamp
+    backpack_debug_dir = PROJECT_ROOT / "artifacts" / "backpack" / timestamp
     failed = False
 
     for entry in tasks:
@@ -440,6 +493,19 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 if code != 0:
                     LOGGER.error("“记忆风暴”任务失败，停止后续任务")
+                    failed = True
+                    break
+            elif task_id == "backpack":
+                if not _ensure_resolution(config_path, profile):
+                    failed = True
+                    break
+                code = run_backpack(
+                    entry,
+                    config_path=config_path,
+                    debug_dir=backpack_debug_dir,
+                )
+                if code != 0:
+                    LOGGER.error("“背包制作”任务失败，停止后续任务")
                     failed = True
                     break
             else:

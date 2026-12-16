@@ -85,6 +85,47 @@
           ]
         },
         {
+          "id": "basic_random_a",
+          "list_name": "随机A级背包",
+          "detail_name": "随机A级背包",
+          "style_label": "?",
+          "style_image": "icons/basic_random_a.png",
+          "header_image": "headers/basic_random_a.png",
+          "detail_image": "details/basic_random_a.png",
+          "outcomes": [
+            "出力背包",
+            "诱导背包",
+            "雷达背包",
+            "弹药背包",
+            "修理背包",
+            "干扰背包·攻击",
+            "干扰背包·命中",
+            "干扰背包·回避",
+            "干扰背包·暴击",
+            "干扰背包·暴伤",
+            "干扰背包·护甲",
+            "干扰背包·增伤",
+            "强化背包·追击",
+            "强化背包·警戒",
+            "强化背包·首攻",
+            "强化背包·反击",
+            "强化背包·弹道",
+            "强化背包·协力",
+            "强化背包·援护",
+            "强化背包·再攻击"
+          ]
+        },
+        {
+          "id": "basic_repair",
+          "list_name": "S级修理背包",
+          "detail_name": "修理背包",
+          "style_label": "修理",
+          "style_image": "icons/basic_repair.png",
+          "header_image": "headers/basic_repair.png",
+          "detail_image": "details/basic_repair.png",
+          "outcomes": []
+        },
+        {
           "id": "basic_output",
           "list_name": "S级出力背包",
           "detail_name": "出力背包",

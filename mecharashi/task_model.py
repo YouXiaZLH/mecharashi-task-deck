@@ -8,6 +8,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .backpack_data import (
+    DEFAULT_BACKPACK_CATEGORY,
+    DEFAULT_BACKPACK_TARGET,
+    normalize_backpack_selection,
+    backpack_selection_label,
+)
 from .resolution import RESOLUTION_KEYS
 
 LOGGER = logging.getLogger("mecharashi.gui")
@@ -241,6 +247,20 @@ TASKS: dict[str, TaskSpec] = {
         implemented=True,
         stage_placeholder="选择记忆风暴模式",
     ),
+    "backpack": TaskSpec(
+        id="backpack",
+        number=6,
+        label="背包制作",
+        short_description="随机A级背包 · 自动选材制作",
+        description=(
+            "进入车间→背包制作，选择随机A级背包，读取材料剩余数量，"
+            "按从多到少自动填满 4 个材料格并点击“制作”，处理“获得道具”界面；"
+            "支持制作次数，材料不足时停止。其他背包仍只打开详情校验。"
+        ),
+        has_stage=True,
+        implemented=True,
+        stage_placeholder="选择背包分类和条目",
+    ),
 }
 
 TASK_LIST: list[TaskSpec] = [TASKS[task_id] for task_id in TASKS]
@@ -250,7 +270,7 @@ STAGE_TASKS: list[TaskSpec] = [task for task in TASK_LIST if task.has_stage]
 class GuiState:
     """Mutable selection state persisted in ``gui_state.json``."""
 
-    VERSION = 6
+    VERSION = 8
 
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path)
@@ -288,6 +308,15 @@ class GuiState:
             "use_stamina_potions": False,
             "mode": DEFAULT_MEMORY_MODE,
         }
+        self.backpack: dict[str, Any] = {
+            "category": DEFAULT_BACKPACK_CATEGORY,
+            "target": DEFAULT_BACKPACK_TARGET,
+            "count": 1,
+            "craft": True,
+        }
+        self.stages["backpack"] = backpack_selection_label(
+            self.backpack["category"], self.backpack["target"]
+        )
         self.presets: dict[str, list[str]] = {
             task.id: list(DEFAULT_PRESETS) for task in STAGE_TASKS
         }
@@ -444,6 +473,20 @@ class GuiState:
                 mode if mode in MEMORY_MODES else DEFAULT_MEMORY_MODE
             )
 
+        backpack_payload = payload.get("backpack", {})
+        if isinstance(backpack_payload, dict):
+            category, target = normalize_backpack_selection(
+                str(backpack_payload.get("category", DEFAULT_BACKPACK_CATEGORY)),
+                str(backpack_payload.get("target", DEFAULT_BACKPACK_TARGET)),
+            )
+            self.backpack["category"] = category
+            self.backpack["target"] = target
+            count = backpack_payload.get("count", 1)
+            if isinstance(count, (int, float)) and not isinstance(count, bool):
+                self.backpack["count"] = max(1, min(999, int(count)))
+            self.backpack["craft"] = bool(backpack_payload.get("craft", True))
+            self.stages["backpack"] = backpack_selection_label(category, target)
+
         presets = payload.get("presets", {})
         if isinstance(presets, dict):
             for task in STAGE_TASKS:
@@ -480,6 +523,7 @@ class GuiState:
             "tactical_sim": self.tactical_sim,
             "frontline_trial": self.frontline_trial,
             "memory_storm": self.memory_storm,
+            "backpack": self.backpack,
             "presets": self.presets,
         }
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -585,6 +629,13 @@ class GuiState:
                         self.memory_storm["use_stamina_potions"]
                     ),
                     "mode": self.memory_storm["mode"],
+                }
+            elif task.id == "backpack":
+                entry["config"] = {
+                    "category": self.backpack["category"],
+                    "target": self.backpack["target"],
+                    "count": int(self.backpack["count"]),
+                    "craft": bool(self.backpack.get("craft", True)),
                 }
             tasks.append(entry)
         return {

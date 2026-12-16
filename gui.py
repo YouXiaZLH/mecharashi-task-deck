@@ -26,6 +26,11 @@ from tkinter import messagebox, ttk
 from typing import Any, Callable
 
 from mecharashi.boss_dialog import BossSettingsDialog
+from mecharashi.backpack_data import (
+    backpack_item,
+    backpack_selection_label,
+)
+from mecharashi.backpack_dialog import BackpackSettingsDialog
 from mecharashi.frontline_dialog import FrontlineSettingsDialog
 from mecharashi.memory_dialog import MemorySettingsDialog
 from mecharashi.resolution import RESOLUTION_KEYS, RESOLUTION_LABELS
@@ -382,6 +387,8 @@ class TaskRow(tk.Frame):
                     if task.id == "frontline_trial"
                     else "设置“记忆风暴”的模式和扫荡选项"
                     if task.id == "memory_storm"
+                    else "设置“背包制作”的分类和目标背包"
+                    if task.id == "backpack"
                     else f"设置“{task.label}”关卡"
                 ),
             )
@@ -456,6 +463,8 @@ class TaskRow(tk.Frame):
             return self.app._frontline_row_subtitle()
         if self.task.id == "memory_storm":
             return self.app._memory_row_subtitle()
+        if self.task.id == "backpack":
+            return self.app._backpack_row_subtitle()
         stage = self.app.state.stages.get(self.task.id, DEFAULT_STAGE)
         return f"关卡：{_truncate(stage, 24)}"
 
@@ -513,6 +522,9 @@ class Dashboard(tk.Tk):
         self.memory_dialog: MemorySettingsDialog | None = None
         self.memory_detail_mode_label: tk.Label | None = None
         self.memory_detail_options_label: tk.Label | None = None
+        self.backpack_dialog: BackpackSettingsDialog | None = None
+        self.backpack_detail_target_label: tk.Label | None = None
+        self.backpack_detail_options_label: tk.Label | None = None
 
         self.process: subprocess.Popen[str] | None = None
         self._worker: threading.Thread | None = None
@@ -530,6 +542,7 @@ class Dashboard(tk.Tk):
         self._refresh_tactical_ui()
         self._refresh_frontline_ui()
         self._refresh_memory_ui()
+        self._refresh_backpack_ui()
         self._refresh_state_ui(initial=True)
         self.show_page("run")
         self.protocol("WM_DELETE_WINDOW", self.on_close)
@@ -776,7 +789,7 @@ class Dashboard(tk.Tk):
         ).pack(side="left")
         self.left_count_label = tk.Label(
             header,
-            text="已选 0 / 5",
+            text="已选 0 / 6",
             bg=SURFACE,
             fg=MUTED,
             font=FONT_SMALL,
@@ -951,6 +964,8 @@ class Dashboard(tk.Tk):
             self._build_frontline_detail(frame, task)
         elif task.id == "memory_storm":
             self._build_memory_detail(frame, task)
+        elif task.id == "backpack":
+            self._build_backpack_detail(frame, task)
         else:
             self._build_stage_detail(frame, task)
         return frame
@@ -1640,6 +1655,111 @@ class Dashboard(tk.Tk):
             wraplength=580,
         ).pack(fill="x", padx=12, pady=(3, 0))
 
+    def _build_backpack_detail(self, frame: tk.Frame, task: TaskSpec) -> None:
+        tk.Label(
+            frame,
+            text="背包选择",
+            bg=SURFACE,
+            fg=TEXT,
+            font=FONT_BODY_BOLD,
+            anchor="w",
+        ).pack(fill="x")
+
+        target_card = tk.Frame(
+            frame,
+            bg="#F8FAFD",
+            highlightbackground="#E7EDF6",
+            highlightthickness=1,
+            bd=0,
+        )
+        target_card.pack(fill="x", pady=(10, 0))
+        target_inner = tk.Frame(target_card, bg="#F8FAFD")
+        target_inner.pack(fill="x", padx=12, pady=12)
+        left = tk.Frame(target_inner, bg="#F8FAFD")
+        left.pack(side="left", fill="x", expand=True)
+        tk.Label(
+            left,
+            text="当前目标（游戏左侧列表名字）",
+            bg="#F8FAFD",
+            fg=SUBTLE,
+            font=FONT_TINY,
+            anchor="w",
+        ).pack(fill="x")
+        self.backpack_detail_target_label = tk.Label(
+            left,
+            text=self._backpack_target_text(),
+            bg="#F8FAFD",
+            fg=TEXT,
+            font=(FONT_FAMILY, 12, "bold"),
+            anchor="w",
+            justify="left",
+            wraplength=420,
+        )
+        self.backpack_detail_target_label.pack(fill="x", pady=(3, 0))
+        RoundedButton(
+            target_inner,
+            "背包设置",
+            lambda task_id=task.id: self.open_stage_dialog(task_id),
+            kind="secondary",
+            width=98,
+            height=34,
+            font=FONT_SMALL_BOLD,
+            tooltip="选择背包分类和目标背包",
+        ).pack(side="right", padx=(10, 0))
+
+        options_card = tk.Frame(
+            frame,
+            bg="#F8FAFD",
+            highlightbackground="#E7EDF6",
+            highlightthickness=1,
+            bd=0,
+        )
+        options_card.pack(fill="x", pady=(10, 0))
+        self.backpack_detail_options_label = tk.Label(
+            options_card,
+            text=self._backpack_detail_options_text(),
+            bg="#F8FAFD",
+            fg=TEXT,
+            font=FONT_SMALL,
+            anchor="w",
+            justify="left",
+            wraplength=590,
+            padx=12,
+            pady=10,
+        )
+        self.backpack_detail_options_label.pack(fill="x")
+
+        notice = tk.Frame(
+            frame,
+            bg=SUCCESS_SOFT,
+            highlightbackground="#CFEAD8",
+            highlightthickness=1,
+            bd=0,
+        )
+        notice.pack(fill="x", pady=(18, 0), ipady=10)
+        tk.Label(
+            notice,
+            text="随机A级背包已接入自动制作",
+            bg=SUCCESS_SOFT,
+            fg=SUCCESS,
+            font=FONT_SMALL_BOLD,
+            anchor="w",
+        ).pack(fill="x", padx=12)
+        tk.Label(
+            notice,
+            text=(
+                "目标为随机A级背包且勾选“实际制作”时，脚本读取材料剩余数量，"
+                "自动填满 4 格并点击“制作”，处理“获得道具”界面；"
+                "其他背包仍只打开详情校验。"
+            ),
+            bg=SUCCESS_SOFT,
+            fg=SUCCESS,
+            font=FONT_TINY,
+            anchor="w",
+            justify="left",
+            wraplength=580,
+        ).pack(fill="x", padx=12, pady=(3, 0))
+
     def _build_action_bar(self, parent: tk.Frame) -> None:
         bar = tk.Frame(
             parent,
@@ -1716,7 +1836,7 @@ class Dashboard(tk.Tk):
         ).pack(side="left")
         tk.Label(
             header,
-            text="集中设置首领剿灭、战术模拟、前线试炼和记忆风暴的配置",
+            text="集中设置首领剿灭、战术模拟、前线试炼、记忆风暴和背包制作的配置",
             bg=SURFACE,
             fg=SUBTLE,
             font=FONT_SMALL,
@@ -1727,6 +1847,7 @@ class Dashboard(tk.Tk):
             text=(
                 "首领剿灭、战术模拟、前线试炼和记忆风暴使用各自的专用设置窗口"
                 "（关卡/芯片/关卡类别、扫荡内容、模式、次数、次数券、体力药）；"
+                "背包制作使用独立的分类/目标设置窗口（随机A可自动选材制作）；"
                 "所有配置保存在 gui_state.json。"
             ),
             bg=SURFACE,
@@ -1786,6 +1907,8 @@ class Dashboard(tk.Tk):
                     if task.id == "frontline_trial"
                     else "记忆设置"
                     if task.id == "memory_storm"
+                    else "背包设置"
+                    if task.id == "backpack"
                     else "设置关卡"
                 ),
                 lambda task_id=task.id: self.open_stage_dialog(task_id),
@@ -2079,6 +2202,10 @@ class Dashboard(tk.Tk):
                 elif task.id == "memory_storm":
                     parts.append(
                         f"{task.number}. {task.label}（{self._memory_row_subtitle()}）"
+                    )
+                elif task.id == "backpack":
+                    parts.append(
+                        f"{task.number}. {task.label}（{self._backpack_row_subtitle()}）"
                     )
                 else:
                     parts.append(f"{task.number}. {task.label}")
@@ -2443,6 +2570,122 @@ class Dashboard(tk.Tk):
         self._refresh_memory_ui()
         self._refresh_state_ui()
 
+    def _backpack_target_text(self) -> str:
+        cfg = self.state.backpack
+        try:
+            category, item, _index = backpack_item(
+                str(cfg.get("category")), str(cfg.get("target"))
+            )
+        except KeyError:
+            return "未选择"
+        return f"{item['list_name']}（{category['label']}）"
+
+    def _backpack_row_subtitle(self) -> str:
+        cfg = self.state.backpack
+        try:
+            _category, item, _index = backpack_item(
+                str(cfg.get("category")), str(cfg.get("target"))
+            )
+        except KeyError:
+            return "未选择背包"
+        craft = bool(cfg.get("craft", True)) and item["id"] == "basic_random_a"
+        suffix = "自动制作" if craft else "详情校验"
+        return _truncate(
+            f"{item['list_name']} · {suffix} · "
+            f"{int(cfg.get('count', 1))}次",
+            32,
+        )
+
+    def _backpack_detail_options_text(self) -> str:
+        cfg = self.state.backpack
+        try:
+            category, item, _index = backpack_item(
+                str(cfg.get("category")), str(cfg.get("target"))
+            )
+        except KeyError:
+            return "请选择背包分类和目标。"
+        craft = bool(cfg.get("craft", True)) and item["id"] == "basic_random_a"
+        if craft:
+            lines = [
+                f"分类：{category['label']}",
+                f"左侧列表：{item['list_name']}",
+                f"详情名字：{item['detail_name']}",
+                f"制作次数：{int(cfg.get('count', 1))} 次",
+                "材料：读取右下角剩余数量，优先使用 4 种不同材料，"
+                "按剩余数量从多到少填满 4 格。",
+                "制作后游戏会清空材料格，脚本在每次制作前重新选满 4 格。",
+                "处理“获得道具”界面；材料不足时停止。",
+            ]
+        else:
+            lines = [
+                f"分类：{category['label']}",
+                f"左侧列表：{item['list_name']}",
+                f"详情名字：{item['detail_name']}",
+                f"重复校验：{int(cfg.get('count', 1))} 次",
+                "只打开详情并保存截图，不点击“制作”，不消耗材料。",
+            ]
+        if item.get("style_label"):
+            lines.insert(3, f"样式标签：{item['style_label']}")
+        return "\n".join(lines)
+
+    def _refresh_backpack_ui(self) -> None:
+        cfg = self.state.backpack
+        try:
+            _category, item, _index = backpack_item(
+                str(cfg.get("category")), str(cfg.get("target"))
+            )
+            target_name = str(item["list_name"])
+        except KeyError:
+            target_name = "未选择"
+        if self.backpack_detail_target_label is not None:
+            self.backpack_detail_target_label.configure(
+                text=self._backpack_target_text()
+            )
+        if self.backpack_detail_options_label is not None:
+            self.backpack_detail_options_label.configure(
+                text=self._backpack_detail_options_text()
+            )
+        row = self.rows.get("backpack")
+        if row is not None:
+            row.refresh()
+        page_label = self.stage_page_labels.get("backpack")
+        if page_label is not None:
+            craft = (
+                bool(cfg.get("craft", True))
+                and str(cfg.get("target")) == "basic_random_a"
+            )
+            suffix = "自动制作" if craft else "详情校验"
+            page_label.configure(
+                text=f"{target_name} · {suffix} · "
+                f"{int(cfg.get('count', 1))}次"
+            )
+
+    def apply_backpack_config(
+        self,
+        category: str,
+        target: str,
+        config: dict[str, Any],
+    ) -> None:
+        try:
+            category_info, item, _index = backpack_item(category, target)
+        except KeyError as exc:
+            raise ValueError(str(exc)) from exc
+        self.state.backpack["category"] = category
+        self.state.backpack["target"] = target
+        self.state.backpack["count"] = max(
+            1, min(999, int(config.get("count", 1)))
+        )
+        self.state.backpack["craft"] = bool(config.get("craft", True))
+        self.state.stages["backpack"] = backpack_selection_label(category, target)
+        self.state.save()
+        self._log(
+            f"已更新背包制作设置：{category_info['label']} / "
+            f"{item['list_name']} · {self.state.backpack['count']} 次 · "
+            f"{'实际制作' if self.state.backpack['craft'] and target == 'basic_random_a' else '详情校验'}"
+        )
+        self._refresh_backpack_ui()
+        self._refresh_state_ui()
+
     def select_all(self) -> None:
         self._bulk_update = True
         try:
@@ -2526,6 +2769,21 @@ class Dashboard(tk.Tk):
                 task,
                 self.state.memory_storm,
                 self.apply_memory_config,
+            )
+            return
+        if task_id == "backpack":
+            if (
+                self.backpack_dialog is not None
+                and self.backpack_dialog.winfo_exists()
+            ):
+                self.backpack_dialog.lift()
+                self.backpack_dialog.focus_force()
+                return
+            self.backpack_dialog = BackpackSettingsDialog(
+                self,
+                task,
+                self.state.backpack,
+                self.apply_backpack_config,
             )
             return
         if self.stage_dialog is not None and self.stage_dialog.winfo_exists():
@@ -2640,6 +2898,15 @@ class Dashboard(tk.Tk):
                     f" · {mode['label']} · "
                     f"{self.state.memory_storm.get('count', 1)} 次"
                 )
+            elif task.id == "backpack":
+                craft = (
+                    bool(self.state.backpack.get("craft", True))
+                    and str(self.state.backpack.get("target")) == "basic_random_a"
+                )
+                suffix = (
+                    f" · {self._backpack_row_subtitle()} · "
+                    f"{'实际制作' if craft else '仅打开详情'}"
+                )
             elif task.has_stage:
                 suffix = f" · 关卡：{self.state.stages.get(task.id, DEFAULT_STAGE)}"
             pending = "" if task.implemented else "（执行器待接入）"
@@ -2657,7 +2924,7 @@ class Dashboard(tk.Tk):
                 "任务队列已保存",
                 "本次选择已保存到 task_queue.json。\n"
                 "当前已接入的任务是“开始游戏”“首领剿灭”“战术模拟”"
-                "“前线试炼”和“记忆风暴”。",
+                "“前线试炼”“记忆风暴”和“背包制作”。",
                 parent=self,
             )
             return
@@ -2667,6 +2934,7 @@ class Dashboard(tk.Tk):
             or self.state.enabled.get("tactical_sim")
             or self.state.enabled.get("frontline_trial")
             or self.state.enabled.get("memory_storm")
+            or self.state.enabled.get("backpack")
         ):
             self._log(
                 "未勾选“开始游戏”，将假设游戏已经登录并停留在主界面。",
