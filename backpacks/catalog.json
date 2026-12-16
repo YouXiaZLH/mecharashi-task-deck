@@ -1,0 +1,534 @@
+{
+  "source": "游戏客户端 车间 -> 背包制作；点击左侧条目后点击中间背包读取详情",
+  "collected": "2026-12-16",
+  "screenshot_scope": "game client area only",
+  "categories": [
+    {
+      "key": "basic",
+      "label": "基础背包制作",
+      "items": [
+        {
+          "id": "basic_ammo",
+          "list_name": "S级弹药背包",
+          "detail_name": "弹药背包",
+          "style_label": "弹药",
+          "style_image": "icons/basic_ammo.png",
+          "header_image": "headers/basic_ammo.png",
+          "detail_image": "details/basic_ammo.png",
+          "outcomes": []
+        },
+        {
+          "id": "basic_move",
+          "list_name": "S级移动背包",
+          "detail_name": "移动背包",
+          "style_label": "移动",
+          "style_image": "icons/basic_move.png",
+          "header_image": "headers/basic_move.png",
+          "detail_image": "details/basic_move.png",
+          "outcomes": []
+        },
+        {
+          "id": "basic_fly",
+          "list_name": "S级飞行背包",
+          "detail_name": "飞行背包",
+          "style_label": "飞行",
+          "style_image": "icons/basic_fly.png",
+          "header_image": "headers/basic_fly.png",
+          "detail_image": "details/basic_fly.png",
+          "outcomes": []
+        },
+        {
+          "id": "basic_stealth",
+          "list_name": "S级隐形背包",
+          "detail_name": "隐形背包",
+          "style_label": "隐形",
+          "style_image": "icons/basic_stealth.png",
+          "header_image": "headers/basic_stealth.png",
+          "detail_image": "details/basic_stealth.png",
+          "outcomes": []
+        },
+        {
+          "id": "basic_random_enhance",
+          "list_name": "随机S级强化背包",
+          "detail_name": "随机S级强化背包",
+          "style_label": "?",
+          "style_image": "icons/basic_random_enhance.png",
+          "header_image": "headers/basic_random_enhance.png",
+          "detail_image": "details/basic_random_enhance.png",
+          "outcomes": [
+            "强化背包·追击",
+            "强化背包·警戒",
+            "强化背包·首攻",
+            "强化背包·反击",
+            "强化背包·弹道",
+            "强化背包·协力",
+            "强化背包·援护",
+            "强化背包·再攻击"
+          ]
+        },
+        {
+          "id": "basic_random_interfere",
+          "list_name": "随机S级干扰背包",
+          "detail_name": "随机S级干扰背包",
+          "style_label": "?",
+          "style_image": "icons/basic_random_interfere.png",
+          "header_image": "headers/basic_random_interfere.png",
+          "detail_image": "details/basic_random_interfere.png",
+          "outcomes": [
+            "干扰背包·攻击",
+            "干扰背包·命中",
+            "干扰背包·回避",
+            "干扰背包·暴击",
+            "干扰背包·暴伤",
+            "干扰背包·护甲",
+            "干扰背包·增伤"
+          ]
+        },
+        {
+          "id": "basic_output",
+          "list_name": "S级出力背包",
+          "detail_name": "出力背包",
+          "style_label": "出力",
+          "style_image": "icons/basic_output.png",
+          "header_image": "headers/basic_output.png",
+          "detail_image": "details/basic_output.png",
+          "outcomes": []
+        },
+        {
+          "id": "basic_decoy",
+          "list_name": "S级诱导背包",
+          "detail_name": "诱导背包",
+          "style_label": "诱导",
+          "style_image": "icons/basic_decoy.png",
+          "header_image": "headers/basic_decoy.png",
+          "detail_image": "details/basic_decoy.png",
+          "outcomes": []
+        },
+        {
+          "id": "basic_radar",
+          "list_name": "S级雷达背包",
+          "detail_name": "雷达背包",
+          "style_label": "雷达",
+          "style_image": "icons/basic_radar.png",
+          "header_image": "headers/basic_radar.png",
+          "detail_image": "details/basic_radar.png",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "key": "enhance",
+      "label": "定向背包制作·强化",
+      "items": [
+        {
+          "id": "enhance_attack_again",
+          "list_name": "强化背包·再攻击",
+          "detail_name": "强化背包·再攻击",
+          "style_label": "再攻击",
+          "style_image": "icons/enhance_attack_again.png",
+          "header_image": "headers/enhance_attack_again.png",
+          "detail_image": "details/enhance_attack_again.png",
+          "outcomes": []
+        },
+        {
+          "id": "enhance_chase",
+          "list_name": "强化背包·追击",
+          "detail_name": "强化背包·追击",
+          "style_label": "追击",
+          "style_image": "icons/enhance_chase.png",
+          "header_image": "headers/enhance_chase.png",
+          "detail_image": "details/enhance_chase.png",
+          "outcomes": []
+        },
+        {
+          "id": "enhance_alert",
+          "list_name": "强化背包·警戒",
+          "detail_name": "强化背包·警戒",
+          "style_label": "警戒",
+          "style_image": "icons/enhance_alert.png",
+          "header_image": "headers/enhance_alert.png",
+          "detail_image": "details/enhance_alert.png",
+          "outcomes": []
+        },
+        {
+          "id": "enhance_first_strike",
+          "list_name": "强化背包·首攻",
+          "detail_name": "强化背包·首攻",
+          "style_label": "首攻",
+          "style_image": "icons/enhance_first_strike.png",
+          "header_image": "headers/enhance_first_strike.png",
+          "detail_image": "details/enhance_first_strike.png",
+          "outcomes": []
+        },
+        {
+          "id": "enhance_counter",
+          "list_name": "强化背包·反击",
+          "detail_name": "强化背包·反击",
+          "style_label": "反击",
+          "style_image": "icons/enhance_counter.png",
+          "header_image": "headers/enhance_counter.png",
+          "detail_image": "details/enhance_counter.png",
+          "outcomes": []
+        },
+        {
+          "id": "enhance_ballistic",
+          "list_name": "强化背包·弹道",
+          "detail_name": "强化背包·弹道",
+          "style_label": "弹道",
+          "style_image": "icons/enhance_ballistic.png",
+          "header_image": "headers/enhance_ballistic.png",
+          "detail_image": "details/enhance_ballistic.png",
+          "outcomes": []
+        },
+        {
+          "id": "enhance_coop",
+          "list_name": "强化背包·协力",
+          "detail_name": "强化背包·协力",
+          "style_label": "协力",
+          "style_image": "icons/enhance_coop.png",
+          "header_image": "headers/enhance_coop.png",
+          "detail_image": "details/enhance_coop.png",
+          "outcomes": []
+        },
+        {
+          "id": "enhance_support",
+          "list_name": "强化背包·援护",
+          "detail_name": "强化背包·援护",
+          "style_label": "援护",
+          "style_image": "icons/enhance_support.png",
+          "header_image": "headers/enhance_support.png",
+          "detail_image": "details/enhance_support.png",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "key": "interfere",
+      "label": "定向背包制作·干扰",
+      "items": [
+        {
+          "id": "interfere_attack",
+          "list_name": "干扰背包·攻击",
+          "detail_name": "干扰背包·攻击",
+          "style_label": "攻击",
+          "style_image": "icons/interfere_attack.png",
+          "header_image": "headers/interfere_attack.png",
+          "detail_image": "details/interfere_attack.png",
+          "outcomes": []
+        },
+        {
+          "id": "interfere_hit",
+          "list_name": "干扰背包·命中",
+          "detail_name": "干扰背包·命中",
+          "style_label": "命中",
+          "style_image": "icons/interfere_hit.png",
+          "header_image": "headers/interfere_hit.png",
+          "detail_image": "details/interfere_hit.png",
+          "outcomes": []
+        },
+        {
+          "id": "interfere_evade",
+          "list_name": "干扰背包·回避",
+          "detail_name": "干扰背包·回避",
+          "style_label": "回避",
+          "style_image": "icons/interfere_evade.png",
+          "header_image": "headers/interfere_evade.png",
+          "detail_image": "details/interfere_evade.png",
+          "outcomes": []
+        },
+        {
+          "id": "interfere_crit",
+          "list_name": "干扰背包·暴击",
+          "detail_name": "干扰背包·暴击",
+          "style_label": "暴击",
+          "style_image": "icons/interfere_crit.png",
+          "header_image": "headers/interfere_crit.png",
+          "detail_image": "details/interfere_crit.png",
+          "outcomes": []
+        },
+        {
+          "id": "interfere_crit_damage",
+          "list_name": "干扰背包·暴伤",
+          "detail_name": "干扰背包·暴伤",
+          "style_label": "暴伤",
+          "style_image": "icons/interfere_crit_damage.png",
+          "header_image": "headers/interfere_crit_damage.png",
+          "detail_image": "details/interfere_crit_damage.png",
+          "outcomes": []
+        },
+        {
+          "id": "interfere_armor",
+          "list_name": "干扰背包·护甲",
+          "detail_name": "干扰背包·护甲",
+          "style_label": "护甲",
+          "style_image": "icons/interfere_armor.png",
+          "header_image": "headers/interfere_armor.png",
+          "detail_image": "details/interfere_armor.png",
+          "outcomes": []
+        },
+        {
+          "id": "interfere_damage",
+          "list_name": "干扰背包·增伤",
+          "detail_name": "干扰背包·增伤",
+          "style_label": "增伤",
+          "style_image": "icons/interfere_damage.png",
+          "header_image": "headers/interfere_damage.png",
+          "detail_image": "details/interfere_damage.png",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "key": "composite",
+      "label": "复合背包制作",
+      "items": [
+        {
+          "id": "composite_fly_interfere",
+          "list_name": "飞行干扰背包",
+          "detail_name": "飞行干扰背包",
+          "style_label": "?",
+          "style_image": "icons/composite_fly_interfere.png",
+          "header_image": "headers/composite_fly_interfere.png",
+          "detail_image": "details/composite_fly_interfere.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_repair_interfere",
+          "list_name": "修理干扰背包",
+          "detail_name": "修理干扰背包",
+          "style_label": "?",
+          "style_image": "icons/composite_repair_interfere.png",
+          "header_image": "headers/composite_repair_interfere.png",
+          "detail_image": "details/composite_repair_interfere.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_repair_enhance",
+          "list_name": "修理强化背包",
+          "detail_name": "修理强化背包",
+          "style_label": "?",
+          "style_image": "icons/composite_repair_enhance.png",
+          "header_image": "headers/composite_repair_enhance.png",
+          "detail_image": "details/composite_repair_enhance.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_output_interfere",
+          "list_name": "出力干扰背包",
+          "detail_name": "出力干扰背包",
+          "style_label": "?",
+          "style_image": "icons/composite_output_interfere.png",
+          "header_image": "headers/composite_output_interfere.png",
+          "detail_image": "details/composite_output_interfere.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_output_enhance",
+          "list_name": "出力强化背包",
+          "detail_name": "出力强化背包",
+          "style_label": "?",
+          "style_image": "icons/composite_output_enhance.png",
+          "header_image": "headers/composite_output_enhance.png",
+          "detail_image": "details/composite_output_enhance.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_decoy_interfere",
+          "list_name": "诱导干扰背包",
+          "detail_name": "诱导干扰背包",
+          "style_label": "?",
+          "style_image": "icons/composite_decoy_interfere.png",
+          "header_image": "headers/composite_decoy_interfere.png",
+          "detail_image": "details/composite_decoy_interfere.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_ammo_enhance",
+          "list_name": "弹药强化背包",
+          "detail_name": "弹药强化背包",
+          "style_label": "?",
+          "style_image": "icons/composite_ammo_enhance.png",
+          "header_image": "headers/composite_ammo_enhance.png",
+          "detail_image": "details/composite_ammo_enhance.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_move_interfere",
+          "list_name": "移动干扰背包",
+          "detail_name": "移动干扰背包",
+          "style_label": "?",
+          "style_image": "icons/composite_move_interfere.png",
+          "header_image": "headers/composite_move_interfere.png",
+          "detail_image": "details/composite_move_interfere.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_move_enhance",
+          "list_name": "移动强化背包",
+          "detail_name": "移动强化背包",
+          "style_label": "?",
+          "style_image": "icons/composite_move_enhance.png",
+          "header_image": "headers/composite_move_enhance.png",
+          "detail_image": "details/composite_move_enhance.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_fly_enhance",
+          "list_name": "飞行强化背包",
+          "detail_name": "飞行强化背包",
+          "style_label": "?",
+          "style_image": "icons/composite_fly_enhance.png",
+          "header_image": "headers/composite_fly_enhance.png",
+          "detail_image": "details/composite_fly_enhance.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_stealth_interfere",
+          "list_name": "隐形干扰背包",
+          "detail_name": "隐形干扰背包",
+          "style_label": "?",
+          "style_image": "icons/composite_stealth_interfere.png",
+          "header_image": "headers/composite_stealth_interfere.png",
+          "detail_image": "details/composite_stealth_interfere.png",
+          "outcomes": []
+        },
+        {
+          "id": "composite_stealth_enhance",
+          "list_name": "隐形强化背包",
+          "detail_name": "隐形强化背包",
+          "style_label": "?",
+          "style_image": "icons/composite_stealth_enhance.png",
+          "header_image": "headers/composite_stealth_enhance.png",
+          "detail_image": "details/composite_stealth_enhance.png",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "key": "special",
+      "label": "特种背包制作",
+      "items": [
+        {
+          "id": "special_guardian",
+          "list_name": "捍卫者背包",
+          "detail_name": "捍卫者背包",
+          "style_label": "反击",
+          "style_image": "icons/special_guardian.png",
+          "header_image": "headers/special_guardian.png",
+          "detail_image": "details/special_guardian.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_conqueror",
+          "list_name": "征服者背包",
+          "detail_name": "征服者背包",
+          "style_label": "护甲",
+          "style_image": "icons/special_conqueror.png",
+          "header_image": "headers/special_conqueror.png",
+          "detail_image": "details/special_conqueror.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_hider",
+          "list_name": "隐匿者背包",
+          "detail_name": "隐匿者背包",
+          "style_label": "增伤",
+          "style_image": "icons/special_hider.png",
+          "header_image": "headers/special_hider.png",
+          "detail_image": "details/special_hider.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_judge",
+          "list_name": "裁决者",
+          "detail_name": "裁决者",
+          "style_label": "电磁炮",
+          "style_image": "icons/special_judge.png",
+          "header_image": "headers/special_judge.png",
+          "detail_image": "details/special_judge.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_dominator",
+          "list_name": "主宰者背包",
+          "detail_name": "主宰者背包",
+          "style_label": "首攻",
+          "style_image": "icons/special_dominator.png",
+          "header_image": "headers/special_dominator.png",
+          "detail_image": "details/special_dominator.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_savior",
+          "list_name": "拯救者背包",
+          "detail_name": "拯救者背包",
+          "style_label": "攻击",
+          "style_image": "icons/special_savior.png",
+          "header_image": "headers/special_savior.png",
+          "detail_image": "details/special_savior.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_pioneer",
+          "list_name": "先驱者背包",
+          "detail_name": "先驱者背包",
+          "style_label": "首攻",
+          "style_image": "icons/special_pioneer.png",
+          "header_image": "headers/special_pioneer.png",
+          "detail_image": "details/special_pioneer.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_scout",
+          "list_name": "侦察者背包",
+          "detail_name": "侦察者背包",
+          "style_label": "攻击",
+          "style_image": "icons/special_scout.png",
+          "header_image": "headers/special_scout.png",
+          "detail_image": "details/special_scout.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_fire_continue",
+          "list_name": "续火者背包",
+          "detail_name": "续火者背包",
+          "style_label": "首攻",
+          "style_image": "icons/special_fire_continue.png",
+          "header_image": "headers/special_fire_continue.png",
+          "detail_image": "details/special_fire_continue.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_maintainer",
+          "list_name": "维护者背包",
+          "detail_name": "维护者背包",
+          "style_label": "暴击",
+          "style_image": "icons/special_maintainer.png",
+          "header_image": "headers/special_maintainer.png",
+          "detail_image": "details/special_maintainer.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_fire_break",
+          "list_name": "断火者背包",
+          "detail_name": "断火者背包",
+          "style_label": "暴伤",
+          "style_image": "icons/special_fire_break.png",
+          "header_image": "headers/special_fire_break.png",
+          "detail_image": "details/special_fire_break.png",
+          "outcomes": []
+        },
+        {
+          "id": "special_finisher",
+          "list_name": "绝杀者背包",
+          "detail_name": "绝杀者背包",
+          "style_label": "首攻",
+          "style_image": "icons/special_finisher.png",
+          "header_image": "headers/special_finisher.png",
+          "detail_image": "details/special_finisher.png",
+          "outcomes": []
+        }
+      ]
+    }
+  ]
+}
