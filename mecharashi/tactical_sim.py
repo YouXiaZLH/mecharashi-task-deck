@@ -398,7 +398,11 @@ class TacticalSimAutomation:
         return self._match(image, "energy_prompt_title", threshold=0.86)[1]
 
     def _ticket_prompt_visible(self, image: Image.Image) -> bool:
-        return self._match(image, "ticket_prompt_text", threshold=0.86)[1]
+        # The prompt text is "将消耗 [次数券] 1，是否进行自动演算？".
+        # 16:9 templates can score just below 0.86 when the dimmed
+        # background changes, so use a slightly lower but still distinctive
+        # threshold.
+        return self._match(image, "ticket_prompt_text", threshold=0.80)[1]
 
     def _reward_visible(self, image: Image.Image) -> bool:
         return self._match(image, "reward_header", threshold=0.86)[1]
@@ -431,8 +435,8 @@ class TacticalSimAutomation:
         if not self._use_tickets:
             self._click(*TICKET_PROMPT_CANCEL)
             time.sleep(0.5)
-            raise TacticalSimStopped("免费演算次数已用完，未启用使用次数券")
-        self._log("免费演算次数已用完，使用次数券继续")
+            raise TacticalSimStopped("出现次数券确认框，未启用使用次数券")
+        self._log("确认消耗次数券继续自动演算")
         self._click(*TICKET_PROMPT_CONFIRM)
         time.sleep(0.4)
         self._wait_for(
