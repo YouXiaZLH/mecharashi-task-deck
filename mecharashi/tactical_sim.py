@@ -207,12 +207,12 @@ class TacticalSimAutomation:
         except OSError:
             return None
 
-    def _click(self, x: float, y: float) -> None:
+    def _click(self, x: float, y: float, *, hold: float = 0.08) -> None:
         if self._hwnd is None:
             self._find_window()
         assert self._hwnd is not None
         native_x, native_y = active_profile().to_native(x, y)
-        ok = click_client(self._hwnd, native_x, native_y, hold=0.02)
+        ok = click_client(self._hwnd, native_x, native_y, hold=hold)
         if not ok:
             raise TacticalSimError(f"点击 ({x:.0f}, {y:.0f}) 失败：游戏窗口不在前台")
         time.sleep(0.25)
@@ -437,13 +437,20 @@ class TacticalSimAutomation:
             time.sleep(0.5)
             raise TacticalSimStopped("出现次数券确认框，未启用使用次数券")
         self._log("确认消耗次数券继续自动演算")
-        self._click(*TICKET_PROMPT_CONFIRM)
-        time.sleep(0.4)
-        self._wait_for(
-            "关闭次数券确认框",
-            lambda img: not self._ticket_prompt_visible(img),
-            timeout=5.0,
-        )
+        # The confirmation button can ignore a click while the dialog is
+        # still animating in.  The run can hit this at any attempt, so click
+        # with a visible hold and retry until the prompt disappears.
+        for attempt in range(1, 4):
+            self._click(*TICKET_PROMPT_CONFIRM, hold=0.12)
+            time.sleep(0.45)
+            image = self._capture()
+            if not self._ticket_prompt_visible(image):
+                return
+            self._log(
+                f"次数券确认框仍未关闭，重试确认（{attempt}/3）",
+                logging.WARNING,
+            )
+        raise TacticalSimError("次数券确认后提示框仍未关闭")
 
     def _wait_for_result(self, *, timeout: float = 30.0) -> Image.Image:
         deadline = time.monotonic() + timeout
