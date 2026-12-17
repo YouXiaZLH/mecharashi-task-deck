@@ -245,12 +245,12 @@ class BossRaidAutomation:
         except OSError:
             return None
 
-    def _click(self, x: float, y: float) -> None:
+    def _click(self, x: float, y: float, *, hold: float = 0.08) -> None:
         if self._hwnd is None:
             self._find_window()
         assert self._hwnd is not None
         native_x, native_y = active_profile().to_native(x, y)
-        ok = click_client(self._hwnd, native_x, native_y, hold=0.02)
+        ok = click_client(self._hwnd, native_x, native_y, hold=hold)
         if not ok:
             raise BossRaidError(f"点击 ({x:.0f}, {y:.0f}) 失败：游戏窗口不在前台")
         time.sleep(0.25)
@@ -547,7 +547,10 @@ class BossRaidAutomation:
         )
 
     def _ticket_prompt_visible(self, image: Image.Image) -> bool:
-        return self._match(image, "ticket_prompt_text", threshold=0.88)[1]
+        # The prompt text is "将消耗 [次数券] 1，是否进行扫荡？".
+        # 16:9 templates can fall below 0.88 when the dimmed background
+        # changes; the text itself is still distinctive.
+        return self._match(image, "ticket_prompt_text", threshold=0.80)[1]
 
     def _reward_has_ticket_cost(self, image: Image.Image) -> bool:
         return bool(
@@ -568,8 +571,20 @@ class BossRaidAutomation:
             time.sleep(0.4)
             raise BossRaidStopped("免费扫荡次数已用完，未启用使用次数券")
         self._log("免费扫荡次数已用完，使用次数券继续扫荡")
-        self._click(*TICKET_PROMPT_CONFIRM)
-        time.sleep(0.4)
+        # The confirmation button can ignore a click while the dialog is
+        # still animating in.  Click with a visible hold and retry until the
+        # prompt actually disappears.
+        for attempt in range(1, 4):
+            self._click(*TICKET_PROMPT_CONFIRM, hold=0.12)
+            time.sleep(0.45)
+            image = self._capture()
+            if not self._ticket_prompt_visible(image):
+                return
+            self._log(
+                f"次数券确认框仍未关闭，重试确认（{attempt}/3）",
+                logging.WARNING,
+            )
+        raise BossRaidError("次数券确认后提示框仍未关闭")
 
     def _energy_prompt_visible(self, image: Image.Image) -> bool:
         return self._match(image, "energy_prompt_title", threshold=0.86)[1]
